@@ -3,7 +3,7 @@ const { createApp, ref, reactive, computed, onMounted } = Vue;
 
 createApp({
   setup() {
-    // ---- DATA (edit these!) ----
+    // ================= DATA: edit these =================
     const nameLines = ['KURT', 'FERRER'];
     // tiny deterministic jitter so letters sit crooked like hand-painted lettering
     const jit = n => ({ transform: `translateY(${((n*53)%7-3)*2}px) rotate(${((n*37)%9-4)*1.4}deg)` });
@@ -16,24 +16,42 @@ createApp({
       { name:'Python', svg:`<rect x="9" y="7" width="22" height="22" rx="9"/><rect x="17" y="19" width="22" height="22" rx="9"/><circle cx="17" cy="15" r="2" fill="#2b2a0c" stroke="none"/><circle cx="31" cy="33" r="2" fill="#2b2a0c" stroke="none"/>` },
     ];
 
-    // icons echo the shop sidebar tabs: star, target, pentagram, cross
+    // IT experience: each entry can have as many bars as you like ({ label, text })
     const heroes = [
       { name:'JavaScript', short:'JS', color:'#9caf88', icon:'<polygon points="24,6 29.5,18 42,19.5 32.5,28 35.5,41 24,34.5 12.5,41 15.5,28 6,19.5 18.5,18"/>',
         bars:[ { label:'Role', text:'Logic and interaction.' }, { label:'Strength', text:'Runs right in the browser and powers Vue.' }, { label:'Used for', text:'This site: tabs, albums, animations.' } ] },
       { name:'HTML', short:'HTML', color:'#c8c26a', icon:'<circle cx="24" cy="24" r="14"/><circle cx="24" cy="24" r="5"/><path d="M24 4v8M24 36v8M4 24h8M36 24h8"/>',
         bars:[ { label:'Role', text:'Structure and meaning.' }, { label:'Strength', text:'Semantic tags that browsers understand.' }, { label:'Used for', text:'Every page in my lessons repo.' } ] },
       { name:'CSS', short:'CSS', color:'#5fbfa0', icon:'<circle cx="24" cy="24" r="17"/><path d="M24 8L33.4 36.9L8.8 19.1H39.2L14.6 36.9Z"/>',
-        bars:[ { label:'Role', text:'Style and layout.' }, { label:'Strength', text:'Flexbox, grid and keyframe animation.' }, { label:'Used for', text:'The lopsided look and the wobble.' } ] },
+        bars:[ { label:'Role', text:'Style and layout.' }, { label:'Strength', text:'Flexbox, grid and keyframe animation.' }, { label:'Used for', text:'The lopsided look and the transitions.' } ] },
       { name:'Python / Django', short:'PY', color:'#d6e2c0', icon:'<path d="M19 6h10v13h13v10H29v13H19V29H6V19h13z"/>',
         bars:[ { label:'Role', text:'Backend logic.' }, { label:'Strength', text:'Views, models and templates.' }, { label:'Used for', text:'Web apps backed by a database.' } ] },
     ];
+
+    // Hobbies: put each photo in the introduction/img/ folder using the file name in `img`.
+    // Until the file exists, a dashed "Add photo" placeholder shows the name it expects.
     const shop = [
       { id:'games', label:'Games', color:'var(--sage)', items:[
-        { name:'Deadlock', text:'Hero shooter / MOBA mashup. The reason this site exists.' },
-        { name:'Fortnite', text:'Build, drop, repeat.' }, { name:'Disco Elysium', text:'Best RPG I know.' } ] },
-      { id:'music', label:'Music', color:'var(--olive)', items:[ { name:'Bass guitar', text:'Holding down the low end.' } ] },
-      { id:'models', label:'Models', color:'var(--mint)', items:[ { name:'Gundam kits', text:'Snap, sand, paint, display.' } ] },
+        { name:'Deadlock',      text:'Hero shooter / MOBA mashup. Pls play with me!.', img:'img/deadlock.jpg' },
+        { name:'Warframe',      text:'100 hours in and you just finished the tutorial.', img:'img/warframe.jpg' },
+        { name:'Disco Elysium', text:`VOLITION [Easy: Success] - "No. This is somewhere to be. This is all you have, but it's still something. Streets and sodium lights. The sky, the world. You're still alive."`, img:'img/disco-elysium.jpg' } ] },
+      { id:'music', label:'Music', color:'var(--olive)', items:[
+        { name:'Bass guitar', text:'Holding down the low end and slapping da bass.', img:'img/bass.jpg' } ] },
+      { id:'models', label:'Models', color:'var(--mint)', items:[
+        { name:'Gundam kit 1', text:'Kit name and grade here.', img:'img/gundam-1.jpg' },
+        { name:'Gundam kit 2', text:'Kit name and grade here.', img:'img/gundam-2.jpg' },
+        { name:'Gundam kit 3', text:'Kit name and grade here.', img:'img/gundam-3.jpg' } ] },
     ];
+
+    // Gallery (right column): same idea. `ratio` is the shape of the photo box (width/height).
+    const gallery = [
+      { src:'img/gallery-1.jpg', caption:'Caption 1', ratio:'4/5' },
+      { src:'img/gallery-2.jpg', caption:'Caption 2', ratio:'1/1' },
+      { src:'img/gallery-3.jpg', caption:'Caption 3', ratio:'3/4' },
+      { src:'img/gallery-4.jpg', caption:'Caption 4', ratio:'4/3' },
+      { src:'img/gallery-5.jpg', caption:'Caption 5', ratio:'4/5' },
+    ];
+
     // cover = same image links as my profile page; swap in a file from the repo (e.g. 'img/in-rainbows.jpg') if one ever breaks
     const albums = [
       { title:'Getting Killed', artist:'Geese', url:'https://open.spotify.com/album/0eeXb23yMW6EaIgm63xxPC',
@@ -45,20 +63,41 @@ createApp({
       { title:"Thanks to the Moon's Gravitational Pull", artist:'Sandwich', url:'https://open.spotify.com/album/73bndYAp5hzv84ZXz4u7WK',
         cover:'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ01KRedz1z02bmKYxd1Ge7tHsR1885I7_ODOCr-F0TtegkLoIKsjNLBLI&s=10' },
     ];
+
+    const socials = [
+      { name:'Instagram',   handle:'@ferret.flac', url:'https://www.instagram.com/ferret.flac', color:'var(--sage)',
+        icon:'<rect x="8" y="8" width="32" height="32" rx="10"/><circle cx="24" cy="24" r="8"/><circle cx="34" cy="14" r="1.5" fill="currentColor"/>' },
+      { name:'Spotify',     handle:'Maquee06', url:'https://open.spotify.com/user/iarqqsezm1ohy8supktqmhny7?si=3234f67e43dd450a', color:'var(--olive)',
+        icon:'<circle cx="24" cy="24" r="17"/><path d="M13 19c8-3 16-2 22 2M15 26c6-2 12-1 17 2M17 32c4-1.5 8-1 12 1.5"/>' },
+      { name:'Apple Music', handle:'Aki Ferrer', url:'https://music.apple.com/profile/ferretflac', color:'var(--mint)',
+        icon:'<path d="M19 34V12l16-4v22"/><circle cx="15" cy="34" r="5"/><circle cx="31" cy="30" r="5"/>' },
+      { name:'LinkedIn',    handle:'Kurt Ferrer', url:'https://www.linkedin.com/in/kurtferrer', color:'var(--pale)',
+        icon:'<rect x="8" y="8" width="32" height="32" rx="5"/><path d="M16 21v11M16 15v.5M23 32V21m0 5c0-3 2-5 5-5s4 2 4 5v6"/>' },
+      { name:'GitHub',      handle:'@Maquee06', url:'https://github.com/Maquee06', color:'var(--sage)',
+        icon:'<circle cx="16" cy="12" r="4"/><circle cx="16" cy="36" r="4"/><circle cx="34" cy="20" r="4"/><path d="M16 16v16M34 24c0 8-10 6-18 8"/>' },
+      { name:'Steam',       handle:'Maquee06', url:'https://steamcommunity.com/id/Maquee06', color:'var(--olive)',
+        icon:'<circle cx="24" cy="24" r="17"/><circle cx="29" cy="19" r="5"/><circle cx="18" cy="30" r="3.5"/><path d="M20.5 27.5L27 22"/>' },
+    ];
     const sections = [{id:'skills',label:'IT'},{id:'hobbies',label:'Hobbies'},{id:'music',label:'Albums'},{id:'links',label:'Find me'}];
+    // ====================================================
 
     const active = ref(0);
     const tab = ref('games');
     const currentTab = computed(() => shop.find(t => t.id === tab.value));
     const openAlbum = ref(null);
-    const failed = reactive({});
+    const lightbox = ref(null);
+    const failed = reactive({});   // image paths that could not load -> show a placeholder
 
     onMounted(() => {
       const io = new IntersectionObserver(es => es.forEach(e => {
         if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
-      }), { threshold: 0.15 });
+      }), { threshold: 0.12 });
       document.querySelectorAll('.reveal').forEach(el => io.observe(el));
-      addEventListener('keydown', e => { const n = parseInt(e.key, 10); if (n >= 1 && n <= heroes.length) active.value = n - 1; });
+
+      addEventListener('keydown', e => {
+        if (e.key === 'Escape') lightbox.value = null;
+        const n = parseInt(e.key, 10); if (n >= 1 && n <= heroes.length) active.value = n - 1;
+      });
 
       // mouse follow: ease toward the pointer, write --mx/--my (-1..1) onto the photo stage and the background
       if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
@@ -73,6 +112,6 @@ createApp({
       }
     });
 
-    return { nameLines, jit, langs, heroes, shop, albums, sections, active, tab, currentTab, openAlbum, failed };
+    return { nameLines, jit, langs, heroes, shop, gallery, albums, socials, sections, active, tab, currentTab, openAlbum, lightbox, failed };
   }
 }).mount('#app');

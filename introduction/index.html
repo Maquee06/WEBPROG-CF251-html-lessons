@@ -32,8 +32,8 @@
 
   <main>
     <!-- HERO -->
-    <section id="about" class="hero reveal">
-      <div>
+    <section id="about" class="hero reveal" style="margin-top:0">
+      <div class="hero-text">
         <h1 class="rad" aria-label="Kurt Ferrer">
           <svg class="rsign" viewBox="0 0 60 200" preserveAspectRatio="none" aria-hidden="true"><path d="M5 118L16 110L32 192L55 4" vector-effect="non-scaling-stroke"/></svg>
           <span class="rtop" aria-hidden="true"></span>
@@ -55,64 +55,105 @@
       </div>
     </section>
 
-    <!-- IT EXPERIENCE -->
-    <section id="skills" class="reveal">
-      <h2 class="sec-title">IT experience</h2>
-      <div class="roster">
-        <div class="stabs">
-          <button v-for="(a,i) in heroes" :key="a.name" class="stab" :class="{on:i===active}" :style="{'--c':a.color}" :aria-label="a.name" @click="active=i">
-            <svg viewBox="0 0 48 48" v-html="a.icon"></svg><span>{{ a.short }}</span>
-          </button>
-        </div>
-        <div>
-          <h3 class="hname">{{ heroes[active].name }}</h3>
-          <div class="bars" :key="active">
-            <div v-for="(b,i) in heroes[active].bars" :key="b.label" class="bar" :style="{'--i':i}">
-              <div class="wob"><span class="pix lab">{{ b.label }}</span><p>{{ b.text }}</p></div>
+    <!-- left: content / right: gallery -->
+    <div class="layout">
+      <div class="content">
+
+        <!-- IT EXPERIENCE -->
+        <section id="skills" class="reveal">
+          <h2 class="sec-title">IT experience</h2>
+          <div class="roster">
+            <div class="stabs">
+              <button v-for="(a,i) in heroes" :key="a.name" class="stab" :class="{on:i===active}" :style="{'--c':a.color}" :aria-label="a.name" @click="active=i">
+                <svg viewBox="0 0 48 48" v-html="a.icon"></svg><span>{{ a.short }}</span>
+              </button>
+            </div>
+            <div class="rdetail">
+              <h3 class="hname">{{ heroes[active].name }}</h3>
+              <div class="bars" :key="active">
+                <div v-for="(b,i) in heroes[active].bars" :key="b.label" class="bar" :style="{'--i':i}">
+                  <div class="wob"><span class="pix lab">{{ b.label }}</span><p>{{ b.text }}</p></div>
+                </div>
+              </div>
             </div>
           </div>
-        </div>
-      </div>
-    </section>
+        </section>
 
-    <!-- HOBBIES -->
-    <section id="hobbies" class="reveal">
-      <h2 class="sec-title">Hobbies</h2>
-      <div class="shop">
-        <div class="tabs">
-          <button v-for="t in shop" :key="t.id" class="tab" :class="{on:t.id===tab}" :style="{'--c':t.color}" @click="tab=t.id">{{ t.label }}</button>
-        </div>
-        <transition-group name="list" tag="div" class="items">
-          <div v-for="it in currentTab.items" :key="it.name" class="item" :style="{'--c':currentTab.color}"><h3>{{ it.name }}</h3><p>{{ it.text }}</p></div>
-        </transition-group>
-      </div>
-    </section>
-
-    <!-- ALBUMS -->
-    <section id="music" class="reveal">
-      <h2 class="sec-title">Fav albums</h2>
-      <div class="albums">
-        <div v-for="al in albums" :key="al.title" class="album">
-          <button class="arow" :aria-expanded="openAlbum===al.title" @click="openAlbum = openAlbum===al.title ? null : al.title">
-            <b>{{ al.title }}</b><span>{{ al.artist }}</span>
-          </button>
-          <div v-if="openAlbum===al.title" class="cover">
-            <img v-if="!failed[al.title]" :src="al.cover" :alt="al.title+' album cover'" referrerpolicy="no-referrer" @error="failed[al.title]=true">
-            <div v-else class="noimg">{{ al.title }}</div>
-            <div class="cinfo"><h3>{{ al.title }}</h3><p>{{ al.artist }}</p>
-              <a class="cta" :href="al.url" target="_blank" rel="noopener">Listen on Spotify</a></div>
+        <!-- HOBBIES -->
+        <section id="hobbies" class="reveal">
+          <h2 class="sec-title">Hobbies</h2>
+          <div class="shop">
+            <div class="tabs">
+              <button v-for="t in shop" :key="t.id" class="tab" :class="{on:t.id===tab}" :style="{'--c':t.color}" @click="tab=t.id">{{ t.label }}</button>
+            </div>
+            <transition name="fade" mode="out-in">
+              <div class="items" :key="tab">
+                <article v-for="it in currentTab.items" :key="it.name" class="item" :style="{'--c':currentTab.color}">
+                  <div class="imgbox">
+                    <img v-if="!failed[it.img]" :src="it.img" :alt="it.name" loading="lazy" @error="failed[it.img]=true">
+                    <div v-else class="ph"><span class="pix">Add photo</span><small>{{ it.img }}</small></div>
+                  </div>
+                  <div class="itext"><h3>{{ it.name }}</h3><p>{{ it.text }}</p></div>
+                </article>
+              </div>
+            </transition>
           </div>
-        </div>
-      </div>
-    </section>
+        </section>
 
-    <!-- LINKS -->
-    <section id="links" class="reveal">
-      <h2 class="sec-title">Find me</h2>
-      <a class="cta" href="https://github.com/Maquee06" target="_blank" rel="noopener">GitHub</a>
-      <a class="cta alt" href="https://www.w3schools.com/html/" target="_blank" rel="noopener">W3Schools HTML</a>
-    </section>
+        <!-- ALBUMS -->
+        <section id="music" class="reveal">
+          <h2 class="sec-title">Fav albums</h2>
+          <div class="albums">
+            <div v-for="al in albums" :key="al.title" class="album" :class="{open:openAlbum===al.title}">
+              <button class="arow" :aria-expanded="openAlbum===al.title" @click="openAlbum = openAlbum===al.title ? null : al.title">
+                <b>{{ al.title }}</b><span>{{ al.artist }}</span>
+              </button>
+              <div class="cwrap">
+                <div class="cover" :inert="openAlbum===al.title ? null : ''">
+                  <img v-if="!failed[al.cover]" :src="al.cover" :alt="al.title+' album cover'" loading="lazy" referrerpolicy="no-referrer" @error="failed[al.cover]=true">
+                  <div v-else class="noimg">{{ al.title }}</div>
+                  <div class="cinfo"><h3>{{ al.title }}</h3><p>{{ al.artist }}</p>
+                    <a class="cta" :href="al.url" target="_blank" rel="noopener">Listen on Spotify</a></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SOCIALS -->
+        <section id="links" class="reveal">
+          <h2 class="sec-title">Find me</h2>
+          <div class="socials">
+            <a v-for="s in socials" :key="s.name" class="social" :href="s.url" target="_blank" rel="noopener" :style="{'--c':s.color}">
+              <svg viewBox="0 0 48 48" v-html="s.icon"></svg>
+              <span><span class="sname">{{ s.name }}</span><small>{{ s.handle }}</small></span>
+            </a>
+          </div>
+          <p class="more">Also: <a href="https://www.w3schools.com/html/" target="_blank" rel="noopener">W3Schools HTML</a></p>
+        </section>
+      </div>
+
+      <!-- GALLERY -->
+      <aside class="gallery reveal" aria-label="Photo gallery">
+        <h2 class="sec-title">Gallery</h2>
+        <div class="gal">
+          <figure v-for="g in gallery" :key="g.src" class="gfig">
+            <button class="gbtn" :style="{'--r':g.ratio}" :disabled="failed[g.src]" :aria-label="'Enlarge photo: '+g.caption" @click="lightbox=g">
+              <img v-if="!failed[g.src]" :src="g.src" :alt="g.caption" loading="lazy" @error="failed[g.src]=true">
+              <div v-else class="ph"><span class="pix">Add photo</span><small>{{ g.src }}</small></div>
+            </button>
+            <figcaption>{{ g.caption }}</figcaption>
+          </figure>
+        </div>
+      </aside>
+    </div>
   </main>
+
+  <transition name="fade">
+    <div v-if="lightbox" class="lightbox" @click="lightbox=null">
+      <figure><img :src="lightbox.src" :alt="lightbox.caption"><figcaption>{{ lightbox.caption }}</figcaption></figure>
+    </div>
+  </transition>
 
   <footer class="pix">Built with Vue / fan project inspired by Deadlock, not affiliated with Valve</footer>
 </div>
