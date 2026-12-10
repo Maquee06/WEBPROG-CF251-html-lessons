@@ -24,13 +24,13 @@ createApp({
     // IT experience: each entry can have as many bars as you like ({ label, text })
     const heroes = [
       { name:'JavaScript', short:'JS', color:'#9caf88', icon:'<polygon points="24,6 29.5,18 42,19.5 32.5,28 35.5,41 24,34.5 12.5,41 15.5,28 6,19.5 18.5,18"/>',
-        bars:[ { label:'Role', text:'Logic and interaction.' }, { label:'Strength', text:'Runs right in the browser and powers Vue.' }, { label:'Used for', text:'This site: tabs, albums, animations.' } ] },
+        bars:[ { label:'Built', text:'Terminal programs and simple JS exercises.' }, { label:'Comfortable with', text:'Simple programs and loops.' }, { label:'Learning', text:'This site: tabs, albums, animations.' } ] },
       { name:'HTML', short:'HTML', color:'#c8c26a', icon:'<circle cx="24" cy="24" r="14"/><circle cx="24" cy="24" r="5"/><path d="M24 4v8M24 36v8M4 24h8M36 24h8"/>',
-        bars:[ { label:'Role', text:'Structure and meaning.' }, { label:'Strength', text:'Semantic tags that browsers understand.' }, { label:'Used for', text:'Every page in my lessons repo.' } ] },
+        bars:[ { label:'Built', text:'Many basic and simple websites.' }, { label:'Comfortable with', text:'Creating basic pages with dynamic content.' }, { label:'Learning', text:'Other frameworks that pair with HTML.' } ] },
       { name:'CSS', short:'CSS', color:'#5fbfa0', icon:'<circle cx="24" cy="24" r="17"/><path d="M24 8L33.4 36.9L8.8 19.1H39.2L14.6 36.9Z"/>',
-        bars:[ { label:'Role', text:'Style and layout.' }, { label:'Strength', text:'Flexbox, grid and keyframe animation.' }, { label:'Used for', text:'The lopsided look and the transitions.' } ] },
+        bars:[ { label:'Built', text:'Simple page designs.' }, { label:'Comfortable with', text:'Designing simple page layouts, designs, and colour schemes.' }, { label:'Learning', text:'Modern page layouts and designs.' } ] },
       { name:'Python / Django', short:'PY', color:'#d6e2c0', icon:'<path d="M19 6h10v13h13v10H29v13H19V29H6V19h13z"/>',
-        bars:[ { label:'Role', text:'Backend logic.' }, { label:'Strength', text:'Views, models and templates.' }, { label:'Used for', text:'Web apps backed by a database.' } ] },
+        bars:[ { label:'Built', text:'Terminal programs, a sorting program that uses ResNet50, sorting algorithims, and simple programs.' }, { label:'Comfortable with', text:'Frameworks, simple programs, and sorting algorithms.' }, { label:'Learning', text:'More frameworks.' } ] },
     ];
 
     // Hobbies: put each photo in the introduction/img/ folder using the file name in `img`.
@@ -43,7 +43,7 @@ createApp({
         { name:'Bass guitar', text:'Holding down the low end and slapping da bass.', img:'img/bass.jpg' } ] },
       { id:'models', label:'Models', color:'var(--mint)', items:[
         { name:'MG Wing Gundam Zero EW Ver.Ka', img:'img/gundam1.jpg' },
-        { name:'MG & HG Vidar', img:'img/gundam-.jpg' },
+        { name:'MG & HG Vidar', img:'img/gundam2.jpg' },
         { name:'MG Gundam Heavyarms', img:'img/gundam3.jpg' } ] },
     ];
 
