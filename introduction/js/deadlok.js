@@ -1,4 +1,6 @@
-const { createApp, ref, reactive, computed, onMounted } = VuecreateApp({
+const { createApp, ref, reactive, computed, onMounted } = Vue;
+
+createApp({
   setup() {
     // ================= DATA: edit these =================
     const nameLines = ['KURT', 'FERRER'];
