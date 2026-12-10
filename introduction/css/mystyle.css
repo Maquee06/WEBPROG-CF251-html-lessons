@@ -119,6 +119,16 @@ section,.gallery{margin-top:6rem}
 .imgbox img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s var(--ease)}
 .item:hover .imgbox img{transform:scale(1.04)}
 .itext{padding:.8rem 1rem 1rem}
+/* a tab with only ONE card (like Music) becomes a big featured card: photo on the left, text on the right */
+.items.single .item{flex:1 1 100%;max-width:none;display:flex}
+.items.single .imgbox{position:relative;flex:0 0 55%;aspect-ratio:auto;min-height:380px;border-bottom:0;border-right:3px solid var(--c)}
+.items.single .imgbox img,.items.single .imgbox .ph{position:absolute;inset:0}
+.items.single .itext{flex:1;display:flex;flex-direction:column;justify-content:center;padding:1.6rem 1.8rem}
+.items.single .item h3{font-size:2.8rem;margin-bottom:.5rem}
+.items.single .item p{font-size:1.4rem}
+/* a card with NO description (like the Gundam kits): the name fills the whole text area */
+.itext.name-only{display:flex;align-items:center;justify-content:center;text-align:center;min-height:5.5rem;padding:1rem}
+.itext.name-only h3{font-size:2.1rem;line-height:1.05}
 .item h3{font-size:1.7rem;color:var(--c);line-height:1}.item p{color:var(--dim)}
 
 /* ===== albums: click a row, the cover slides open ===== */
@@ -174,6 +184,8 @@ section,.gallery{margin-top:6rem}
   .gal{flex-direction:row;flex-wrap:wrap}.gfig,.gfig:nth-child(n){flex:1 1 220px;width:auto;align-self:auto}
 }
 @media (max-width:780px){
+  .items.single .item{flex-direction:column}
+  .items.single .imgbox{flex:none;min-height:0;aspect-ratio:4/3;border-right:0;border-bottom:3px solid var(--c)}
   .hero{justify-content:center}.stage{max-width:330px}
   .roster,.shop{flex-direction:column}.tabs{flex-direction:row;flex-wrap:wrap;flex-basis:auto}
   .stabs{flex-direction:row;flex-wrap:wrap}.stab.on{transform:translateY(-6px)}.stab:hover{transform:translateY(-3px)}

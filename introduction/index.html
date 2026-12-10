@@ -7,7 +7,7 @@
 <title>Kurt Ferrer // Personal Profile</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Londrina+Solid:wght@900&family=Barlow+Condensed:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/mystyle.css?v=4">
+<link rel="stylesheet" href="css/mystyle.css?v=6">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="rough"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="5"/></filter></svg>
@@ -98,13 +98,13 @@
               <button v-for="t in shop" :key="t.id" class="tab" :class="{on:t.id===tab}" :style="{'--c':t.color}" @click="tab=t.id">{{ t.label }}</button>
             </div>
             <transition name="fade" mode="out-in">
-              <div class="items" :key="tab">
+              <div class="items" :class="{single: currentTab.items.length === 1}" :key="tab">
                 <article v-for="(it,i) in currentTab.items" :key="it.name" class="item" :style="{'--c':currentTab.color,'--i':i}">
                   <div class="imgbox">
                     <img v-if="!failed[it.img]" :src="it.img" :alt="it.name" loading="lazy" @error="failed[it.img]=true">
                     <div v-else class="ph"><span class="pix">Add photo</span><small>{{ it.img }}</small></div>
                   </div>
-                  <div class="itext"><h3>{{ it.name }}</h3><p>{{ it.text }}</p></div>
+                  <div class="itext" :class="{'name-only': !it.text}"><h3>{{ it.name }}</h3><p v-if="it.text">{{ it.text }}</p></div>
                 </article>
               </div>
             </transition>
@@ -169,6 +169,6 @@
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/vue@3.4.27/dist/vue.global.prod.js"></script>
-<script src="js/deadlok.js?v=4"></script>
+<script src="js/deadlok.js?v=6"></script>
 </body>
 </html>

@@ -42,9 +42,9 @@ createApp({
       { id:'music', label:'Music', color:'var(--olive)', items:[
         { name:'Bass guitar', text:'Holding down the low end and slapping da bass.', img:'img/bass.jpg' } ] },
       { id:'models', label:'Models', color:'var(--mint)', items:[
-        { name:'Gundam kit 1', text:'Kit name and grade here.', img:'img/gundam-1.jpg' },
-        { name:'Gundam kit 2', text:'Kit name and grade here.', img:'img/gundam-2.jpg' },
-        { name:'Gundam kit 3', text:'Kit name and grade here.', img:'img/gundam-3.jpg' } ] },
+        { name:'MG Wing Gundam Zero EW Ver.Ka', img:'img/gundam1.jpg' },
+        { name:'MG & HG Vidar', img:'img/gundam-.jpg' },
+        { name:'MG Gundam Heavyarms', img:'img/gundam3.jpg' } ] },
     ];
 
     // Gallery (right column): same idea. `ratio` is the shape of the photo box (width/height).
@@ -75,12 +75,13 @@ createApp({
         icon:'<circle cx="24" cy="24" r="17"/><path d="M13 19c8-3 16-2 22 2M15 26c6-2 12-1 17 2M17 32c4-1.5 8-1 12 1.5"/>' },
       { name:'Apple Music', handle:'Aki Ferrer', url:'https://music.apple.com/profile/ferretflac', color:'var(--mint)',
         icon:'<path d="M19 34V12l16-4v22"/><circle cx="15" cy="34" r="5"/><circle cx="31" cy="30" r="5"/>' },
-      { name:'LinkedIn',    handle:'Kurt Ferrer', url:'https://www.linkedin.com/in/kurtferrer', color:'var(--pale)',
-        icon:'<rect x="8" y="8" width="32" height="32" rx="5"/><path d="M16 21v11M16 15v.5M23 32V21m0 5c0-3 2-5 5-5s4 2 4 5v6"/>' },
-      { name:'GitHub',      handle:'@Maquee06', url:'https://github.com/Maquee06', color:'var(--sage)',
-        icon:'<circle cx="16" cy="12" r="4"/><circle cx="16" cy="36" r="4"/><circle cx="34" cy="20" r="4"/><path d="M16 16v16M34 24c0 8-10 6-18 8"/>' },
       { name:'Steam',       handle:'Maquee06', url:'https://steamcommunity.com/id/Maquee06', color:'var(--olive)',
         icon:'<circle cx="24" cy="24" r="17"/><circle cx="29" cy="19" r="5"/><circle cx="18" cy="30" r="3.5"/><path d="M20.5 27.5L27 22"/>' },
+      { name:'GitHub',      handle:'@Maquee06', url:'https://github.com/Maquee06', color:'var(--sage)',
+        icon:'<circle cx="16" cy="12" r="4"/><circle cx="16" cy="36" r="4"/><circle cx="34" cy="20" r="4"/><path d="M16 16v16M34 24c0 8-10 6-18 8"/>' },
+      { name:'LinkedIn',    handle:'Kurt Ferrer', url:'https://www.linkedin.com/in/kurtferrer', color:'var(--pale)',
+        icon:'<rect x="8" y="8" width="32" height="32" rx="5"/><path d="M16 21v11M16 15v.5M23 32V21m0 5c0-3 2-5 5-5s4 2 4 5v6"/>' },
+        
     ];
     // TOP BAR links: `id` must match a section id in index.html, `label` is the text shown
     const sections = [{id:'education',label:'Education'},{id:'skills',label:'IT'},{id:'hobbies',label:'Hobbies'},{id:'music',label:'Albums'},{id:'links',label:'Find me'}];
