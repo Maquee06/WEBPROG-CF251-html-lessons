@@ -17,8 +17,9 @@ createApp({
 
     // EDUCATION card: one row each. 
     const education = [
-      { when:'2nd year', program:'BS Computer Science (BSCS-CF)', school:'Add your university here' },
-      { when:'Graduated', program:'Senior High School, STEM-IT', school:'APC' },
+      { when:'Currently 2nd year', program:'BS Computer Science (BSCS-CF)', school:'Asia Pacific College' },
+      { when:'Graduated', program:'Senior High School, STEM-IT', school:'Asia Pacific College' },
+      { when:'Graduated', program:'Junior High School', school:'Domini Angelicus Integrated School' }
     ];
 
     // IT experience: each entry can have as many bars as you like ({ label, text })
@@ -49,11 +50,11 @@ createApp({
 
     // Gallery (right column): same idea. `ratio` is the shape of the photo box (width/height).
     const gallery = [
-      { src:'img/gallery-1.jpg', caption:'Caption 1', ratio:'4/5' },
-      { src:'img/gallery-2.jpg', caption:'Caption 2', ratio:'1/1' },
-      { src:'img/gallery-3.jpg', caption:'Caption 3', ratio:'3/4' },
-      { src:'img/gallery-4.jpg', caption:'Caption 4', ratio:'4/3' },
-      { src:'img/gallery-5.jpg', caption:'Caption 5', ratio:'4/5' },
+      { src:'img/gallery1.jpg', caption:'Me somewhere in QC', ratio:'4/5' },
+      { src:'img/gallery2.jpg', caption:'Takbo by hanaXD playing in the car', ratio:'1/1' },
+      { src:'img/gallery3.jpg', caption:'Practicing in the bandroom', ratio:'3/4' },
+      { src:'img/gallery4.jpg', caption:'Cat spotted in Taytay', ratio:'4/3' },
+      { src:'img/gallery5.jpg', caption:'Me again but in .5', ratio:'4/5' },
     ];
 
     // cover = same image links as my profile page; swap in a file from the repo (e.g. 'img/in-rainbows.jpg') if one ever breaks
