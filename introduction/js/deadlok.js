@@ -1,11 +1,8 @@
-// Vue 3 app for the personal profile site (Vue itself is loaded from the CDN in index.html)
-const { createApp, ref, reactive, computed, onMounted } = Vue;
-
-createApp({
+const { createApp, ref, reactive, computed, onMounted } = VuecreateApp({
   setup() {
     // ================= DATA: edit these =================
     const nameLines = ['KURT', 'FERRER'];
-    // tiny deterministic jitter so letters sit crooked like hand-painted lettering
+
     const jit = n => ({ transform: `translateY(${((n*53)%7-3)*2}px) rotate(${((n*37)%9-4)*1.4}deg)` });
 
     const G = 'text-anchor="middle" font-family="Londrina Solid, Impact, sans-serif" font-weight="900" fill="#2b2a0c" stroke="none"';
@@ -14,6 +11,12 @@ createApp({
       { name:'HTML', svg:`<path d="M10 8h28l-2.5 28L24 41 12.5 36z"/><text x="24" y="31" font-size="19" ${G}>5</text>` },
       { name:'CSS', svg:`<path d="M10 8h28l-2.5 28L24 41 12.5 36z"/><text x="24" y="31" font-size="19" ${G}>3</text>` },
       { name:'Python', svg:`<rect x="9" y="7" width="22" height="22" rx="9"/><rect x="17" y="19" width="22" height="22" rx="9"/><circle cx="17" cy="15" r="2" fill="#2b2a0c" stroke="none"/><circle cx="31" cy="33" r="2" fill="#2b2a0c" stroke="none"/>` },
+    ];
+
+    // EDUCATION card: one row each. 
+    const education = [
+      { when:'2nd year', program:'BS Computer Science (BSCS-CF)', school:'Add your university here' },
+      { when:'Graduated', program:'Senior High School, STEM-IT', school:'APC' },
     ];
 
     // IT experience: each entry can have as many bars as you like ({ label, text })
@@ -29,7 +32,6 @@ createApp({
     ];
 
     // Hobbies: put each photo in the introduction/img/ folder using the file name in `img`.
-    // Until the file exists, a dashed "Add photo" placeholder shows the name it expects.
     const shop = [
       { id:'games', label:'Games', color:'var(--sage)', items:[
         { name:'Deadlock',      text:'Hero shooter / MOBA mashup. Pls play with me!.', img:'img/deadlock.jpg' },
@@ -78,7 +80,8 @@ createApp({
       { name:'Steam',       handle:'Maquee06', url:'https://steamcommunity.com/id/Maquee06', color:'var(--olive)',
         icon:'<circle cx="24" cy="24" r="17"/><circle cx="29" cy="19" r="5"/><circle cx="18" cy="30" r="3.5"/><path d="M20.5 27.5L27 22"/>' },
     ];
-    const sections = [{id:'skills',label:'IT'},{id:'hobbies',label:'Hobbies'},{id:'music',label:'Albums'},{id:'links',label:'Find me'}];
+    // TOP BAR links: `id` must match a section id in index.html, `label` is the text shown
+    const sections = [{id:'education',label:'Education'},{id:'skills',label:'IT'},{id:'hobbies',label:'Hobbies'},{id:'music',label:'Albums'},{id:'links',label:'Find me'}];
     // ====================================================
 
     const active = ref(0);
@@ -112,6 +115,6 @@ createApp({
       }
     });
 
-    return { nameLines, jit, langs, heroes, shop, gallery, albums, socials, sections, active, tab, currentTab, openAlbum, lightbox, failed };
+    return { nameLines, jit, langs, education, heroes, shop, gallery, albums, socials, sections, active, tab, currentTab, openAlbum, lightbox, failed };
   }
 }).mount('#app');

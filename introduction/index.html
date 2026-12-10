@@ -7,7 +7,7 @@
 <title>Kurt Ferrer // Personal Profile</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Londrina+Solid:wght@900&family=Barlow+Condensed:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/mystyle.css">
+<link rel="stylesheet" href="css/mystyle.css?v=4">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="rough"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="5"/></filter></svg>
@@ -31,7 +31,7 @@
   </nav>
 
   <main>
-    <!-- HERO -->
+    <!-- ========== HERO ========== -->
     <section id="about" class="hero reveal" style="margin-top:0">
       <div class="hero-text">
         <h1 class="rad" aria-label="Kurt Ferrer">
@@ -39,7 +39,7 @@
           <span class="rtop" aria-hidden="true"></span>
           <span class="ln" v-for="(w,wi) in nameLines" :key="w" aria-hidden="true"><i v-for="(c,ci) in w" :key="ci" :style="jit(wi*7+ci)">{{ c }}</i></span>
         </h1>
-        <div class="tapes"><span>BSCS-CF</span><span>APC / STEM-IT</span><span>KURT = AKI</span></div>
+        <div class="tapes"><span>BSCS-CF</span><span>2nd Year</span><span>KURT = AKI</span></div>
         <p class="lead">Computer Science student, bass player and Gundam builder. Currently losing sleep to Deadlock.</p>
         <div class="badges">
           <span v-for="l in langs" :key="l.name" class="badge" role="img" :aria-label="l.name" :title="l.name"><svg viewBox="0 0 48 48" v-html="l.svg"></svg></span>
@@ -55,11 +55,22 @@
       </div>
     </section>
 
-    <!-- left: content / right: gallery -->
+    <!-- ========== MAIN AREA: content on the left, gallery on the right ========== -->
     <div class="layout">
       <div class="content">
 
-        <!-- IT EXPERIENCE -->
+        <!-- ========== EDUCATION (static card) ========== -->
+        <section id="education" class="reveal">
+          <h2 class="sec-title">Education</h2>
+          <div class="edu">
+            <div v-for="e in education" :key="e.program" class="edu-row">
+              <span class="pix edu-when">{{ e.when }}</span>
+              <div><h3>{{ e.program }}</h3><p>{{ e.school }}</p></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ========== IT EXPERIENCE ========== -->
         <section id="skills" class="reveal">
           <h2 class="sec-title">IT experience</h2>
           <div class="roster">
@@ -79,7 +90,7 @@
           </div>
         </section>
 
-        <!-- HOBBIES -->
+        <!-- ========== HOBBIES ========== -->
         <section id="hobbies" class="reveal">
           <h2 class="sec-title">Hobbies</h2>
           <div class="shop">
@@ -88,7 +99,7 @@
             </div>
             <transition name="fade" mode="out-in">
               <div class="items" :key="tab">
-                <article v-for="it in currentTab.items" :key="it.name" class="item" :style="{'--c':currentTab.color}">
+                <article v-for="(it,i) in currentTab.items" :key="it.name" class="item" :style="{'--c':currentTab.color,'--i':i}">
                   <div class="imgbox">
                     <img v-if="!failed[it.img]" :src="it.img" :alt="it.name" loading="lazy" @error="failed[it.img]=true">
                     <div v-else class="ph"><span class="pix">Add photo</span><small>{{ it.img }}</small></div>
@@ -100,7 +111,7 @@
           </div>
         </section>
 
-        <!-- ALBUMS -->
+        <!-- ========== FAV ALBUMS ========== -->
         <section id="music" class="reveal">
           <h2 class="sec-title">Fav albums</h2>
           <div class="albums">
@@ -120,7 +131,7 @@
           </div>
         </section>
 
-        <!-- SOCIALS -->
+        <!-- ========== FIND ME (socials) ========== -->
         <section id="links" class="reveal">
           <h2 class="sec-title">Find me</h2>
           <div class="socials">
@@ -133,11 +144,11 @@
         </section>
       </div>
 
-      <!-- GALLERY -->
+      <!-- ========== GALLERY (right column) ========== -->
       <aside class="gallery reveal" aria-label="Photo gallery">
         <h2 class="sec-title">Gallery</h2>
         <div class="gal">
-          <figure v-for="g in gallery" :key="g.src" class="gfig">
+          <figure v-for="(g,i) in gallery" :key="g.src" class="gfig" :style="{'--i':i}">
             <button class="gbtn" :style="{'--r':g.ratio}" :disabled="failed[g.src]" :aria-label="'Enlarge photo: '+g.caption" @click="lightbox=g">
               <img v-if="!failed[g.src]" :src="g.src" :alt="g.caption" loading="lazy" @error="failed[g.src]=true">
               <div v-else class="ph"><span class="pix">Add photo</span><small>{{ g.src }}</small></div>
@@ -155,10 +166,9 @@
     </div>
   </transition>
 
-  <footer class="pix">Built with Vue / fan project inspired by Deadlock, not affiliated with Valve</footer>
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/vue@3.4.27/dist/vue.global.prod.js"></script>
-<script src="js/deadlok.js"></script>
+<script src="js/deadlok.js?v=4"></script>
 </body>
 </html>
