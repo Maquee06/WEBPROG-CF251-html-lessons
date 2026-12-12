@@ -7,7 +7,7 @@
 <title>Site resources // Kurt Ferrer</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Londrina+Solid:wght@900&family=Barlow+Condensed:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/mystyle.css?v=9">
+<link rel="stylesheet" href="css/mystyle.css?v=11">
 </head>
 <body>
 <!-- same background as the main page -->
@@ -36,8 +36,8 @@
         <h3>{{ g.title }}</h3>
         <ul>
           <li v-for="it in g.items" :key="it.text">
-            <a v-if="it.url" :href="it.url" target="_blank" rel="noopener">{{ it.text }}</a>
-            <template v-else>{{ it.text }}</template>
+            <span>{{ it.text }}</span>
+            <a v-if="it.url" class="ext" :href="it.url" target="_blank" rel="noopener" :aria-label="'Visit ' + (it.label || host(it.url)) + ' (opens in a new tab)'">{{ it.label || host(it.url) }} <span aria-hidden="true">&#8599;</span></a>
           </li>
         </ul>
       </div>
@@ -47,6 +47,6 @@
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/vue@3.4.27/dist/vue.global.prod.js"></script>
-<script src="js/resources.js?v=9"></script>
+<script src="js/resources.js?v=11"></script>
 </body>
 </html>

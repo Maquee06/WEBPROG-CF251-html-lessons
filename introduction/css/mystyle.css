@@ -184,9 +184,10 @@ section,.gallery{margin-top:6rem}
 .cgroup:nth-child(2){--c:var(--olive)}.cgroup:nth-child(3){--c:var(--mint)}.cgroup:nth-child(4){--c:var(--pale)}.cgroup:nth-child(5){--c:var(--olive)}
 .cgroup h3{font-size:1.6rem;color:var(--c);margin-bottom:.5rem}
 .cgroup ul{list-style:none;padding:0;display:flex;flex-direction:column;gap:.5rem}
-.cgroup li{font-size:1.1rem;line-height:1.3}
-.cgroup a{border-bottom:1px solid var(--dim);transition:color var(--t) var(--ease),border-color var(--t) var(--ease)}
-.cgroup a:hover{color:var(--olive);border-color:var(--olive)}
+.cgroup li{display:flex;flex-direction:column;align-items:flex-start;gap:.4rem;font-size:1.1rem;line-height:1.3}
+/* website button: sits under the credit text so it is clearly a separate link */
+.ext{display:inline-flex;align-items:center;gap:.4rem;padding:.1rem .8rem;border:2px solid var(--c);color:var(--c);font-family:"Londrina Solid",Impact,sans-serif;font-weight:900;font-size:1.05rem;letter-spacing:.04em;transition:background var(--t) var(--ease),color var(--t) var(--ease)}
+.ext:hover{background:var(--c);color:var(--ink)}
 
 /* ===== gallery (right column) ===== */
 .gal{display:flex;flex-direction:column;gap:1.6rem}

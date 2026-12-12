@@ -11,9 +11,11 @@ createApp({
         { text:'HTML5, CSS3 and JavaScript' },
         { text:'Vue.js 3 (MIT License), loaded from the jsDelivr CDN', url:'https://vuejs.org' },
         { text:'Hosted on GitHub Pages', url:'https://pages.github.com' } ] },
+      { title:'Claude AI', items:[
+        { text:'Greatly assisted in the creation of the layout, design, and optimization of this website.', url:'https://claude.ai/share/bd6fffcf-aa3a-451a-8717-4fffe2211798' } ] },
       { title:'Fonts', items:[
-        { text:'Londrina Solid by Marcelo Magalhães (SIL Open Font License)', url:'https://fonts.google.com/specimen/Londrina+Solid' },
-        { text:'Barlow Condensed by Jeremy Tribby (SIL Open Font License)', url:'https://fonts.google.com/specimen/Barlow+Condensed' },
+        { text:'Londrina Solid by Marcelo Magalhães (SIL Open Font License)', url:'https://fonts.google.com/specimen/Londrina+Solid', label:'Londrina Solid on Google Fonts' },
+        { text:'Barlow Condensed by Jeremy Tribby (SIL Open Font License)', url:'https://fonts.google.com/specimen/Barlow+Condensed', label:'Barlow Condensed on Google Fonts' },
         { text:'Served by Google Fonts', url:'https://fonts.google.com' } ] },
       { title:'Images', items:[
         { text:'Game cover art (Deadlock, Warframe, Disco Elysium) belongs to Valve, Digital Extremes and ZA/UM.' },
@@ -23,6 +25,8 @@ createApp({
       { title:'Logos and icons', items:[
         { text:'The language and social icons are simplified drawings inspired by the official logos. The JavaScript, HTML5, CSS3, Python, Instagram, Spotify, Apple Music, LinkedIn, GitHub and Steam names and logos belong to their owners.' } ] },
     ];
+
+    const host = url => new URL(url).hostname.replace(/^www\./, '');
 
     // background drifts a little with the mouse, like on the main page
     onMounted(() => {
@@ -37,6 +41,6 @@ createApp({
       })();
     });
 
-    return { credits };
+    return { credits, host };
   }
 }).mount('#app');
