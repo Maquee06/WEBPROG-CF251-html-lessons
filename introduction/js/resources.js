@@ -1,6 +1,29 @@
 const { createApp, onMounted } = Vue;
 
 createApp({
+  template: `
+    <nav>
+      <a class="brand" href="index.html">AKI</a>
+      <div class="links pix"><a href="index.html#links">&larr; Back to profile</a></div>
+    </nav>
+
+    <main class="page">
+      <h2 class="sec-title">Site resources</h2>
+      <p class="more" style="margin:-.6rem 0 1.4rem">Everything below belongs to its respective owners. This is a non-commercial student project.</p>
+      <div class="credit-groups">
+        <div v-for="g in credits" :key="g.title" class="cgroup">
+          <h3>{{ g.title }}</h3>
+          <ul>
+            <li v-for="it in g.items" :key="it.text">
+              <span>{{ it.text }}</span>
+              <a v-if="it.url" class="ext" :href="it.url" target="_blank" rel="noopener" :aria-label="'Visit ' + (it.label || host(it.url)) + ' (opens in a new tab)'">{{ it.label || host(it.url) }} <span aria-hidden="true">&#8599;</span></a>
+            </li>
+          </ul>
+        </div>
+      </div>
+      <p style="margin-top:2.5rem"><a class="cta" href="index.html#links">Back to profile</a></p>
+    </main>
+  `,
   setup() {
     const credits = [
       { title:'Inspiration', items:[
