@@ -7,7 +7,7 @@
 <title>Kurt Ferrer // Personal Profile</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Londrina+Solid:wght@900&family=Barlow+Condensed:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/mystyle.css?v=6">
+<link rel="stylesheet" href="css/mystyle.css?v=9">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="rough"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="5"/></filter></svg>
@@ -100,10 +100,10 @@
             <transition name="fade" mode="out-in">
               <div class="items" :class="{single: currentTab.items.length === 1}" :key="tab">
                 <article v-for="(it,i) in currentTab.items" :key="it.name" class="item" :style="{'--c':currentTab.color,'--i':i}">
-                  <div class="imgbox">
+                  <button class="imgbox" :disabled="failed[it.img]" :aria-label="'Enlarge photo: '+it.name" @click="lightbox={src:it.img,caption:it.name}">
                     <img v-if="!failed[it.img]" :src="it.img" :alt="it.name" loading="lazy" @error="failed[it.img]=true">
                     <div v-else class="ph"><span class="pix">Add photo</span><small>{{ it.img }}</small></div>
-                  </div>
+                  </button>
                   <div class="itext" :class="{'name-only': !it.text}"><h3>{{ it.name }}</h3><p v-if="it.text">{{ it.text }}</p></div>
                 </article>
               </div>
@@ -141,6 +141,35 @@
             </a>
           </div>
           <p class="more">Also: <a href="https://www.w3schools.com/html/" target="_blank" rel="noopener">W3Schools HTML</a></p>
+          <!-- EDIT: the link to the credits page (resources.html) -->
+          <p class="more">Site resources: <a href="resources.html">Credits &amp; sources</a></p>
+        </section>
+
+        <!-- ========== LOG BOOK (placeholder, nothing is saved yet) ========== -->
+        <section id="logbook" class="reveal">
+          <h2 class="sec-title">Leave a comment!</h2>
+          <p class="more" style="margin:-.6rem 0 1.4rem">Sign my log book. It isn't connected yet, so nothing you write is saved or sent for now. Full log book coming soon.</p>
+          <div class="logbook">
+            <form class="logform" @submit.prevent="signLog">
+              <label>Your name
+                <input type="text" v-model="logName" maxlength="40" placeholder="e.g. Aki" required>
+              </label>
+              <label>Message
+                <textarea v-model="logMsg" maxlength="280" placeholder="Say hi, leave a note..." required></textarea>
+                <span class="count">{{ logMsg.length }}/280</span>
+              </label>
+              <button type="submit" class="cta">Sign the log book</button>
+              <transition name="fade">
+                <p v-if="logNotice" class="lognote" role="status">Thanks! The log book isn't connected yet, so your comment wasn't saved. Check back soon.</p>
+              </transition>
+            </form>
+            <div class="logentries">
+              <article v-for="(e,i) in logbook" :key="i" class="logentry">
+                <h3>{{ e.name }}</h3><p>{{ e.message }}</p><small>{{ e.date }}</small>
+              </article>
+              <div v-if="!logbook.length" class="logempty ph"><span class="pix">No entries yet</span><small>Signed comments will show up here</small></div>
+            </div>
+          </div>
         </section>
       </div>
 
@@ -158,6 +187,7 @@
         </div>
       </aside>
     </div>
+
   </main>
 
   <transition name="fade">
@@ -169,6 +199,6 @@
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/vue@3.4.27/dist/vue.global.prod.js"></script>
-<script src="js/deadlok.js?v=6"></script>
+<script src="js/deadlok.js?v=9"></script>
 </body>
 </html>

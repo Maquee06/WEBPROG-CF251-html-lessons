@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="author" content="Kurt Ferrer">
+<title>Site resources // Kurt Ferrer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Londrina+Solid:wght@900&family=Barlow+Condensed:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/mystyle.css?v=9">
+</head>
+<body>
+<!-- same background as the main page -->
+<svg class="bg" data-par viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <defs><pattern id="rays" width="34" height="34" patternUnits="userSpaceOnUse" patternTransform="rotate(60)"><line x1="0" y1="0" x2="0" y2="34" stroke="#9caf88" stroke-opacity=".05" stroke-width="3"/></pattern></defs>
+  <rect width="1920" height="1080" fill="#0b130f"/>
+  <rect width="960" height="1080" fill="url(#rays)"/>
+  <g class="layer" style="--k:-6" fill="none" stroke="#9caf88" stroke-opacity=".12" stroke-width="2">
+    <circle cx="440" cy="860" r="430"/><circle cx="440" cy="860" r="300" stroke-dasharray="3 12"/><circle cx="0" cy="360" r="330"/>
+  </g>
+  <g class="layer" style="--k:10"><circle cx="1500" cy="470" r="540" fill="#1b3a2b" opacity=".65"/><polygon points="1180,0 1920,0 1920,620 1480,330" fill="#10241a" opacity=".8"/></g>
+  <g class="layer" style="--k:18"><path d="M1060 1080C1100 840 1380 760 1560 860C1760 760 1920 820 1920 1080Z" fill="#7d7a2e" opacity=".42"/><path d="M1740 0H1920V320Z" fill="#6f8559" opacity=".45"/></g>
+</svg>
+
+<div id="app" v-cloak>
+  <nav>
+    <a class="brand" href="index.html">AKI</a>
+    <div class="links pix"><a href="index.html#links">&larr; Back to profile</a></div>
+  </nav>
+
+  <main class="page">
+    <h2 class="sec-title">Site resources</h2>
+    <p class="more" style="margin:-.6rem 0 1.4rem">Everything below belongs to its respective owners. This is a non-commercial student project.</p>
+    <div class="credit-groups">
+      <div v-for="g in credits" :key="g.title" class="cgroup">
+        <h3>{{ g.title }}</h3>
+        <ul>
+          <li v-for="it in g.items" :key="it.text">
+            <a v-if="it.url" :href="it.url" target="_blank" rel="noopener">{{ it.text }}</a>
+            <template v-else>{{ it.text }}</template>
+          </li>
+        </ul>
+      </div>
+    </div>
+    <p style="margin-top:2.5rem"><a class="cta" href="index.html#links">Back to profile</a></p>
+  </main>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/vue@3.4.27/dist/vue.global.prod.js"></script>
+<script src="js/resources.js?v=9"></script>
+</body>
+</html>

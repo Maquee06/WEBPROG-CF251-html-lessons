@@ -85,7 +85,7 @@ createApp({
         
     ];
     // TOP BAR links: `id` must match a section id in index.html, `label` is the text shown
-    const sections = [{id:'education',label:'Education'},{id:'skills',label:'IT'},{id:'hobbies',label:'Hobbies'},{id:'music',label:'Albums'},{id:'links',label:'Find me'}];
+    const sections = [{id:'education',label:'Education'},{id:'skills',label:'IT'},{id:'hobbies',label:'Hobbies'},{id:'music',label:'Albums'},{id:'links',label:'Find me'},{id:'logbook',label:'Log book'}];
     // ====================================================
 
     const active = ref(0);
@@ -93,6 +93,14 @@ createApp({
     const currentTab = computed(() => shop.find(t => t.id === tab.value));
     const openAlbum = ref(null);
     const lightbox = ref(null);
+    // LOG BOOK (placeholder):
+    const logbook = [];
+    const logName = ref(''), logMsg = ref(''), logNotice = ref(false);
+    function signLog() {
+      logNotice.value = true;
+      setTimeout(() => { logNotice.value = false; }, 7000);
+    }
+
     const failed = reactive({});   // image paths that could not load -> show a placeholder
 
     onMounted(() => {
@@ -119,6 +127,6 @@ createApp({
       }
     });
 
-    return { nameLines, jit, langs, education, heroes, shop, gallery, albums, socials, sections, active, tab, currentTab, openAlbum, lightbox, failed };
+    return { nameLines, jit, langs, education, heroes, shop, gallery, albums, socials, sections, active, tab, currentTab, openAlbum, lightbox, failed, logbook, logName, logMsg, logNotice, signLog };
   }
 }).mount('#app');
